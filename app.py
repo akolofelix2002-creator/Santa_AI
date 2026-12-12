@@ -1,0 +1,15 @@
+import streamlit as st
+st.title("Santa AI")
+st.write("Hello, I am Santa!")
+name = st.text_input("What is your name?")
+message = st.text_input("Talk to Santa")
+if st.button("Send"):
+st.write("Nice to meet you", name)
+st.write("Santa says: Ho ho ho, I heard you!")
+file = open("chats.txt", "a")
+file.write(name)
+file.write(" said: ")
+file.write(message)
+file.write("\n")
+file.close()
+st.write("Saved to Santa's memory book!")
